@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# WXT build and generated files
+.output/
+.wxt/
+dist/
+web-ext-artifacts/
+
+# Tests and reports
+coverage/
+playwright-report/
+test-results/
+
+# Local environment and OS files
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db
+
+# Reference repositories (local study copies, not part of PwnTab source)
+references/

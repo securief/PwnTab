@@ -1,0 +1,41 @@
+@layer components {
+  .card {
+    background-color: var(--surface-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: var(--space-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .compact {
+    padding: var(--space-3);
+    gap: var(--space-2);
+  }
+
+  .header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  .headingGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 0.18rem;
+  }
+
+  .title {
+    font-size: var(--text-base);
+    font-weight: 650;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+  }
+
+  .description {
+    font-size: var(--text-xs);
+    color: var(--text-secondary);
+  }
+}

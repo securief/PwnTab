@@ -1,0 +1,92 @@
+@layer reset, tokens, base, components;
+
+@layer reset {
+  html,
+  body,
+  h1,
+  h2,
+  h3,
+  p,
+  ul,
+  li,
+  dl,
+  dt,
+  dd,
+  fieldset,
+  legend {
+    margin: 0;
+    padding: 0;
+  }
+
+  fieldset {
+    border: 0;
+    min-inline-size: 0;
+  }
+
+  ul {
+    list-style: none;
+  }
+
+  html,
+  body,
+  button,
+  input,
+  select,
+  textarea,
+  div,
+  section,
+  header,
+  main,
+  footer,
+  article,
+  aside,
+  nav {
+    box-sizing: border-box;
+  }
+}
+
+@layer base {
+  html {
+    background-color: var(--surface-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-color: var(--surface-canvas);
+    color: var(--text-primary);
+    font-size: var(--text-base);
+    min-block-size: 100%;
+  }
+
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.88em;
+    background-color: var(--surface-subtle);
+    border: 1px solid var(--border-subtle);
+    border-radius: 4px;
+    padding: 0.08rem 0.35rem;
+    color: var(--text-primary);
+  }
+
+  button,
+  input,
+  select {
+    font: inherit;
+    color: inherit;
+  }
+
+  :where(button, a, input, select, summary):focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}

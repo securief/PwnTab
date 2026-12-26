@@ -1,0 +1,10 @@
+.output
+.wxt
+dist
+web-ext-artifacts
+node_modules
+coverage
+playwright-report
+test-results
+references
+bun.lock

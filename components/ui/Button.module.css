@@ -1,0 +1,57 @@
+@layer components {
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    padding: 0.48rem 0.85rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    line-height: 1.25;
+    cursor: pointer;
+    transition:
+      background-color 120ms ease,
+      border-color 120ms ease,
+      color 120ms ease;
+  }
+
+  .button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .fullWidth {
+    inline-size: 100%;
+  }
+
+  .primary {
+    background-color: var(--accent);
+    color: var(--accent-text);
+  }
+
+  .primary:hover:not(:disabled) {
+    background-color: var(--accent-hover);
+  }
+
+  .secondary {
+    background-color: var(--surface-card);
+    color: var(--text-primary);
+    border-color: var(--border-strong);
+  }
+
+  .secondary:hover:not(:disabled) {
+    background-color: var(--surface-subtle);
+  }
+
+  .danger {
+    background-color: var(--status-danger-bg);
+    color: var(--status-danger);
+    border-color: color-mix(in srgb, var(--status-danger) 35%, transparent);
+  }
+
+  .danger:hover:not(:disabled) {
+    background-color: color-mix(in srgb, var(--status-danger) 14%, var(--surface-card));
+  }
+}
