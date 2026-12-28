@@ -242,10 +242,44 @@ describe('proxy domain helpers', () => {
       }),
     ).toEqual({ action: 'browser-default', source: 'container-disabled' });
 
-    // Non-container requests (missing cookieStoreId) are ALWAYS excluded from PwnTab proxy routing,
-    // regardless of stored unscopedRequestBehavior or global proxy enabled state.
+    // Non-container requests (missing cookieStoreId, firefox-default, firefox-private)
+    // are ALWAYS excluded from PwnTab proxy routing, regardless of stored
+    // unscopedRequestBehavior or global proxy enabled state.
     expect(
       resolveProxyForRequest(globalConfig, undefined, true, { url: 'https://ocsp.test/' }),
+    ).toEqual({ action: 'browser-default', source: 'unscoped-browser-default' });
+
+    expect(
+      resolveProxyForRequest(globalConfig, undefined, true, {
+        url: 'https://regular-tab.test/',
+        cookieStoreId: 'firefox-default',
+      }),
+    ).toEqual({ action: 'browser-default', source: 'unscoped-browser-default' });
+
+    expect(
+      resolveProxyForRequest(globalConfig, undefined, true, {
+        url: 'https://private-tab.test/',
+        cookieStoreId: 'firefox-private',
+      }),
+    ).toEqual({ action: 'browser-default', source: 'unscoped-browser-default' });
+
+    expect(
+      resolveProxyForRequest(
+        { ...globalConfig, enabled: false },
+        undefined,
+        true,
+        {
+          url: 'https://regular-tab.test/',
+          cookieStoreId: 'firefox-default',
+        },
+      ),
+    ).toEqual({ action: 'browser-default', source: 'unscoped-browser-default' });
+
+    expect(
+      resolveProxyForRequest(globalConfig, customEntry, true, {
+        url: 'https://regular-tab.test/',
+        cookieStoreId: 'firefox-default',
+      }),
     ).toEqual({ action: 'browser-default', source: 'unscoped-browser-default' });
 
     expect(

@@ -2,8 +2,8 @@
 
 PwnTab is a **Firefox-only** WebExtension for managing isolated browsing identities and applying per-container HTTP request policies for authorized web security testing.
 
-> **Current status: Release-ready v0.1.0 (Phase 10 QA completed).**
-> Container management, custom request headers (`set`/`remove`), regex-based Match & Replace for request-header values, opt-in Burp identification headers, global + per-container Firefox proxy routing via `browser.proxy.onRequest`, read-only proxy conflict detection, selective response security-header removal, an isolated `window.postMessage` Logger, and a manual-only JS Toolbox are implemented. Config Import/Export is intentionally deferred to a future release (not implemented in v0.1.0).
+> **Current status: Release-ready v0.1.1 (Phase 10 QA completed).**
+> Container management, custom request headers (`set`/`remove`), regex-based Match & Replace for request-header values, opt-in Burp identification headers, global + per-container Firefox proxy routing via `browser.proxy.onRequest` (scoped strictly to `firefox-container-*` tabs), read-only proxy conflict detection, selective response security-header removal, an isolated `window.postMessage` Logger, a manual-only JS Toolbox, and validated Config Import/Export are implemented.
 
 ## Tech Stack
 
@@ -173,7 +173,6 @@ pwntab/
 
 ## Known Limitations
 
-- Config Import/Export is not implemented yet.
 - Firefox `userScripts.execute()` is not available on PwnTab's declared minimum version (`140.0`; requires Firefox `153+`), so JS Toolbox deliberately executes curated static functions via `browser.scripting.executeScript`.
 - Tabs already open before enabling PostMessage capture must be reloaded to attach the listener.
 - Proxy credentials (if entered) are stored unencrypted in Firefox's local `browser.storage.local`. They are masked in the UI and never logged.
@@ -185,4 +184,4 @@ pwntab/
 - Verified on Playwright Firefox 162: `browser.contextualIdentities.update(..., { color: 'turquoise' })` may return `color: 'cyan'` from Firefox internally; PwnTab maps `'cyan'` back to `'turquoise'` when normalizing native identities.
 - Container deletion permanently deletes that container's cookies and open tabs inside Firefox (PwnTab requires explicit confirmation before deleting).
 - `browser_specific_settings.gecko.id` (`pwntab@pwntab.local`) is a local development ID and should be finalized before AMO distribution.
-- `web-ext lint` warns on upstream `zod` (`new Function` capability check) and `preact` internals, as well as Firefox for Android `142+` minimum version for `data_collection_permissions` (PwnTab targets Firefox Desktop `140+`).
+- `web-ext lint` warns on upstream `zod` (`new Function` capability check) and `preact` internals. `browser_specific_settings.gecko_android.strict_min_version` is set to `142.0` to satisfy AMO's `data_collection_permissions` check while keeping Firefox Desktop at `140.0+`.

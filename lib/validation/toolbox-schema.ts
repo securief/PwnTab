@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from './zod';
 import { MAX_TOOLBOX_PARAM_LENGTH } from '../constants';
 import {
   EXECUTION_WORLDS,

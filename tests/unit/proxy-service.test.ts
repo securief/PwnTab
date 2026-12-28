@@ -208,6 +208,40 @@ describe('createProxyRoutingService (integration)', () => {
       }),
     ).toBeUndefined();
 
+    // Non-container tabs (`firefox-default`, `firefox-private`) and unscoped requests
+    // must never be affected by PwnTab's global proxy.
+    expect(
+      proxyHandler({
+        requestId: 'r-default',
+        url: 'https://target.test/default',
+        method: 'GET',
+        tabId: 5,
+        type: 'main_frame',
+        cookieStoreId: 'firefox-default',
+      }),
+    ).toBeUndefined();
+
+    expect(
+      proxyHandler({
+        requestId: 'r-private',
+        url: 'https://target.test/private',
+        method: 'GET',
+        tabId: 6,
+        type: 'main_frame',
+        cookieStoreId: 'firefox-private',
+      }),
+    ).toBeUndefined();
+
+    expect(
+      proxyHandler({
+        requestId: 'r-unscoped',
+        url: 'https://target.test/system',
+        method: 'GET',
+        tabId: -1,
+        type: 'other',
+      }),
+    ).toBeUndefined();
+
     // 407 challenge succeeds once, then stops retrying for the same requestId.
     const firstChallenge = authHandler({
       requestId: 'auth-1',

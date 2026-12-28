@@ -35,7 +35,7 @@ export default defineConfig({
   manifest: {
     name: 'PwnTab',
     short_name: 'PwnTab',
-    version: '0.1.0',
+    version: '0.1.1',
     description:
       'Firefox-only isolated browsing identity workspace for authorized web security testing.',
     permissions: [
@@ -69,6 +69,9 @@ export default defineConfig({
         data_collection_permissions: {
           required: ['none'],
         },
+      },
+      gecko_android: {
+        strict_min_version: '142.0',
       },
     },
   },

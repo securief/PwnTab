@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from './zod';
 import {
   MAX_POSTMESSAGE_ENTRIES_CAP,
   MAX_POSTMESSAGE_PAYLOAD_CHARS_CAP,

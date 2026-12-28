@@ -12,6 +12,7 @@ import { useContainers } from '../../features/containers/hooks/useContainers';
 import { PostMessageLogger } from '../../features/postmessage/components/PostMessageLogger';
 import { GlobalSecurityHeadersEditor } from '../../features/security-headers/components/SecurityHeadersEditor';
 import { AppearanceSettings } from '../../features/settings/components/AppearanceSettings';
+import { ConfigImportExport } from '../../features/settings/components/ConfigImportExport';
 import { useConfig } from '../../features/settings/hooks/useConfig';
 import { JsToolbox } from '../../features/toolbox/components/JsToolbox';
 import { getExtensionVersion } from '../../lib/browser/runtime';
@@ -21,17 +22,6 @@ import { createDefaultGlobalSecurityHeadersConfig } from '../../lib/domain/secur
 import styles from './OptionsApp.module.css';
 
 type OptionsTab = 'containers' | 'burp' | 'security' | 'postmessage' | 'toolbox' | 'settings';
-
-const ROADMAP_ITEMS = [
-  { label: 'Container Management', done: true },
-  { label: 'Custom Request Headers', done: true },
-  { label: 'Match & Replace Rules', done: true },
-  { label: 'Burp Proxy Integration', done: true },
-  { label: 'Security Header Remover', done: true },
-  { label: 'PostMessage Logger', done: true },
-  { label: 'JS Toolbox', done: true },
-  { label: 'Config Import / Export', done: false },
-] as const;
 
 function formatTimestamp(ms: number | undefined): string {
   if (ms === undefined) {
@@ -165,7 +155,7 @@ export function OptionsApp() {
             setActiveTab('settings');
           }}
         >
-          Global Settings
+          Preferences
         </button>
       </nav>
 
@@ -290,6 +280,13 @@ export function OptionsApp() {
             </Card>
 
             <Card
+              title="Config Import / Export"
+              description="Back up or restore your PwnTab settings, container rules, and proxy configurations locally."
+            >
+              <ConfigImportExport />
+            </Card>
+
+            <Card
               title="About PwnTab"
               description="Local-first Firefox extension for isolated container identities and authorized web security testing."
               headerAction={<Badge tone="success">Local-first</Badge>}
@@ -312,22 +309,6 @@ export function OptionsApp() {
                   <dd class={styles.detailValue}>None (all data stays on this device)</dd>
                 </div>
               </dl>
-            </Card>
-
-            <Card
-              title="Feature status"
-              description="Overview of features included in this version."
-            >
-              <ul class={styles.roadmapGrid}>
-                {ROADMAP_ITEMS.map((item) => (
-                  <li key={item.label} class={styles.roadmapItem}>
-                    <span>{item.label}</span>
-                    <Badge tone={item.done ? 'success' : 'neutral'}>
-                      {item.done ? 'Active' : 'Planned'}
-                    </Badge>
-                  </li>
-                ))}
-              </ul>
             </Card>
           </>
         )}

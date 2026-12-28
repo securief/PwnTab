@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from './zod';
 import { MAX_BYPASS_RULES, PROXY_CONFIG_SCHEMA_VERSION } from '../constants';
 import {
   CONTAINER_PROXY_MODES,

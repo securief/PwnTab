@@ -568,12 +568,26 @@ function isEndpointUsable(endpoint: ProxyEndpoint | undefined): endpoint is Prox
   return isValidProxyHost(endpoint.host.trim()) && isValidProxyPort(endpoint.port);
 }
 
+const FIREFOX_CONTAINER_COOKIE_STORE_PREFIX = 'firefox-container-';
+
+export function isContainerCookieStoreId(cookieStoreId: string | undefined): boolean {
+  if (cookieStoreId === undefined) {
+    return false;
+  }
+  const normalized = cookieStoreId.trim();
+  return (
+    normalized.startsWith(FIREFOX_CONTAINER_COOKIE_STORE_PREFIX) &&
+    normalized.length > FIREFOX_CONTAINER_COOKIE_STORE_PREFIX.length
+  );
+}
+
 /**
  * Deterministic pure routing decision for `browser.proxy.onRequest`.
  *
  * Precedence:
  * 1. Validate request URL.
- * 2. Missing / empty `cookieStoreId` -> apply explicit `globalConfig.unscopedRequestBehavior`.
+ * 2. Non-container requests (missing `cookieStoreId`, `firefox-default`, `firefox-private`, etc.)
+ *    -> `browser-default` (never affected by PwnTab's global or container proxy).
  * 3. Disabled container in PwnTab (`containerEnabled === false`) -> `browser-default`.
  * 4. Container mode:
  *    - `direct` -> `{ type: 'direct' }`
@@ -592,9 +606,10 @@ export function resolveProxyForRequest(
     return { action: 'browser-default', source: 'invalid-url' };
   }
 
-  const cookieStoreId = request.cookieStoreId?.trim();
-  if (cookieStoreId === undefined || cookieStoreId.length === 0) {
-    // Non-container requests (Firefox background/system traffic) must never enter PwnTab's proxy route.
+  if (!isContainerCookieStoreId(request.cookieStoreId)) {
+    // Only Firefox container tabs (`firefox-container-*`) may use PwnTab proxy routing.
+    // Normal tabs (`firefox-default`), private tabs (`firefox-private`), and browser/system
+    // requests without a cookieStoreId are left completely unaffected.
     return { action: 'browser-default', source: 'unscoped-browser-default' };
   }
 

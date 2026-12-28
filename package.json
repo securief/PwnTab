@@ -1,7 +1,7 @@
 {
   "name": "pwntab",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Firefox-only WebExtension foundation for isolated browsing identities and authorized web security testing.",
   "type": "module",
   "scripts": {

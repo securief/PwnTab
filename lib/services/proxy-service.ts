@@ -125,8 +125,10 @@ export function createProxyRoutingService(deps: ProxyRoutingServiceDeps): ProxyR
     if (cookieStoreId === undefined || cookieStoreId.length === 0) {
       return true;
     }
-    // Untracked native containers (including `firefox-default`) default to enabled so
+    // Untracked native containers (`firefox-container-*`) default to enabled so
     // global `inherit` proxy routing still applies to them when global proxy is turned on.
+    // Non-container contexts (`firefox-default`, `firefox-private`, undefined) are excluded
+    // in `resolveProxyForRequest`.
     return containerEnabledMap.get(cookieStoreId) ?? true;
   };
 
